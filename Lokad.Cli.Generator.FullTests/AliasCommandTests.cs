@@ -127,16 +127,17 @@ public sealed class AliasCommandTests
     {
         var documentation = Parser.Document<AliasArgs>("cmd");
 
-        Assert.Equal(string.Join(Environment.NewLine, new[]
-        {
-            "cmd first <operand...>: Alias command.",
-            "  --recursive, --recurse, -r, -R: Recursive traversal.",
-            "  --quiet, --silent, -q, -Q: Quiet output.",
-            "  --output, --out, -o, -O: Output value.",
-            "  --tag, --label, -t, -T: Tags.",
-            "  --depth, -D, -d, -<number>: Numeric depth.",
-            "  <operand...>: Operands."
-        }), documentation);
+        const string expected =
+            "Usage: cmd first [options] <operand...>\n\n" +
+            "    Alias command.\n\n" +
+            "Arguments:\n    <operand...>\n        Operands.\n\n" +
+            "Options:\n" +
+            "    -r, -R, --recursive, --recurse\n        Recursive traversal.\n\n" +
+            "    -q, -Q, --quiet, --silent\n        Quiet output.\n\n" +
+            "    -o, -O, --output, --out <arg>\n        Output value.\n\n" +
+            "    -t, -T, --tag, --label <arg>\n        Tags.\n\n" +
+            "    -D, -d, --depth, -<number>\n        Numeric depth.";
+        Assert.Equal(expected.Replace("\n", Environment.NewLine), documentation);
     }
 }
 

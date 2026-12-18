@@ -7,8 +7,8 @@ public sealed class NumericOptionCommandTests
     [Fact]
     public void DocumentsNumericShorthandWithSingularNamedOptions()
     {
-        Assert.Contains("-n, -<number>: Line count.", Parser.Document<HeadArgs>("head"));
-        Assert.Contains("--depth, -<number>: Depth.", Parser.Document<NamedNumericArgs>("app"));
+        Assert.Contains("    -n, -<number>\n        Line count.".Replace("\n", System.Environment.NewLine), Parser.Document<HeadArgs>("head"));
+        Assert.Contains("    --depth, -<number>\n        Depth.".Replace("\n", System.Environment.NewLine), Parser.Document<NamedNumericArgs>("app"));
     }
 
     [Fact]
@@ -23,7 +23,7 @@ public sealed class NumericOptionCommandTests
     {
         var error = Assert.Throws<ParseException>(() => Parser.Parse<RequiredNumericArgs>(System.Array.Empty<string>()));
         Assert.Equal("missing option `-<number>`", error.Message);
-        Assert.Contains("-<number>: Count.", Parser.Document<RequiredNumericArgs>("app"));
+        Assert.Contains("    -<number>\n        Count.".Replace("\n", System.Environment.NewLine), Parser.Document<RequiredNumericArgs>("app"));
         Assert.Equal(7, Parser.Parse<RequiredNumericArgs>(new[] { "-7" }).Count);
     }
 

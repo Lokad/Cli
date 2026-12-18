@@ -362,31 +362,64 @@ public class GeneratorFullTests
 
     public static TheoryData<string, string, string> DocumentationCases => new()
     {
-        { nameof(BoolFlags), Parser.Document<BoolFlags>("cmd"), "cmd: Boolean flags command.\n  -a: Enables flag A.\n  -b: Enables flag B." },
-        { nameof(StringArrayOptions), Parser.Document<StringArrayOptions>("cmd"), "cmd: String array options command.\n  --xval, -x: Adds an X value." },
-        { nameof(PositionalArrayArgs), Parser.Document<PositionalArrayArgs>("cmd"), "cmd <input...>: Positional array command.\n  <input...>: Input values." },
-        { nameof(MyArgs), Parser.Document<MyArgs>("cmd"), "cmd: Nullable depth command.\n  --max-depth, -d: Maximum depth for recursive traversal." },
-        { nameof(ShortNumericArgs), Parser.Document<ShortNumericArgs>("cmd"), "cmd: Numeric short command.\n  -<number>: Numeric value." },
-        { nameof(LetterAndDigitBoolFlags), Parser.Document<LetterAndDigitBoolFlags>("cmd"), "cmd: Letter and digit flags command.\n  -x: Enables X.\n  -4: Enables four." },
-        { nameof(INestedChoiceArgs), Parser.Document<INestedChoiceArgs>("cmd"), "cmd sub: Nested sub-command group.\ncmd sub B: First nested sub-choice.\ncmd sub C: Second nested sub-choice.\ncmd A: Direct nested choice." },
-        { nameof(INestedChoiceSubArgs), Parser.Document<INestedChoiceSubArgs>("cmd"), "cmd sub: Nested sub-command group.\ncmd sub B: First nested sub-choice.\ncmd sub C: Second nested sub-choice." },
-        { nameof(NestedChoiceArgs), Parser.Document<NestedChoiceArgs>("cmd"), "cmd A: Direct nested choice." },
-        { nameof(NestedChoiceSubArgs1), Parser.Document<NestedChoiceSubArgs1>("cmd"), "cmd B: First nested sub-choice." },
-        { nameof(NestedChoiceSubArgs2), Parser.Document<NestedChoiceSubArgs2>("cmd"), "cmd C: Second nested sub-choice." },
-        { nameof(INestedChoiceWithMembersArgs), Parser.Document<INestedChoiceWithMembersArgs>("cmd"), "cmd sub: Nested member sub-command group.\ncmd sub B <first-pos?>: First sub-choice with members.\n  <first-pos?>: First positional value.\n  --first: First named value.\ncmd sub C <second-pos?>: Second sub-choice with members.\n  <second-pos?>: Second positional value.\n  --second: Second named value.\ncmd A <direct-pos?>: Direct choice with members.\n  <direct-pos?>: Direct positional value.\n  --direct: Direct named value." },
-        { nameof(INestedChoiceWithMembersSubArgs), Parser.Document<INestedChoiceWithMembersSubArgs>("cmd"), "cmd sub: Nested member sub-command group.\ncmd sub B <first-pos?>: First sub-choice with members.\n  <first-pos?>: First positional value.\n  --first: First named value.\ncmd sub C <second-pos?>: Second sub-choice with members.\n  <second-pos?>: Second positional value.\n  --second: Second named value." },
-        { nameof(NestedChoiceWithMembersArgs), Parser.Document<NestedChoiceWithMembersArgs>("cmd"), "cmd A <direct-pos?>: Direct choice with members.\n  <direct-pos?>: Direct positional value.\n  --direct: Direct named value." },
-        { nameof(NestedChoiceWithMembersSubArgs1), Parser.Document<NestedChoiceWithMembersSubArgs1>("cmd"), "cmd B <first-pos?>: First sub-choice with members.\n  <first-pos?>: First positional value.\n  --first: First named value." },
-        { nameof(NestedChoiceWithMembersSubArgs2), Parser.Document<NestedChoiceWithMembersSubArgs2>("cmd"), "cmd C <second-pos?>: Second sub-choice with members.\n  <second-pos?>: Second positional value.\n  --second: Second named value." },
-        { nameof(ILongOptionChoiceArgs), Parser.Document<ILongOptionChoiceArgs>("cmd"), "cmd --alpha <alpha-pos?>: Alpha command.\n  <alpha-pos?>: Alpha positional value.\n  --alpha-name: Alpha name.\ncmd --beta <beta-pos?>: Beta command.\n  <beta-pos?>: Beta positional value.\n  --beta-name: Beta name." },
-        { nameof(LongOptionChoiceAlphaArgs), Parser.Document<LongOptionChoiceAlphaArgs>("cmd"), "cmd --alpha <alpha-pos?>: Alpha command.\n  <alpha-pos?>: Alpha positional value.\n  --alpha-name: Alpha name." },
-        { nameof(LongOptionChoiceBetaArgs), Parser.Document<LongOptionChoiceBetaArgs>("cmd"), "cmd --beta <beta-pos?>: Beta command.\n  <beta-pos?>: Beta positional value.\n  --beta-name: Beta name." },
-        { nameof(IShortOptionChoiceArgs), Parser.Document<IShortOptionChoiceArgs>("cmd"), "cmd -a <short-alpha-pos?>: Short alpha command.\n  <short-alpha-pos?>: Short alpha positional value.\n  -x: Short alpha name.\ncmd -b <short-beta-pos?>: Short beta command.\n  <short-beta-pos?>: Short beta positional value.\n  -y: Short beta name." },
-        { nameof(ShortOptionChoiceAlphaArgs), Parser.Document<ShortOptionChoiceAlphaArgs>("cmd"), "cmd -a <short-alpha-pos?>: Short alpha command.\n  <short-alpha-pos?>: Short alpha positional value.\n  -x: Short alpha name." },
-        { nameof(ShortOptionChoiceBetaArgs), Parser.Document<ShortOptionChoiceBetaArgs>("cmd"), "cmd -b <short-beta-pos?>: Short beta command.\n  <short-beta-pos?>: Short beta positional value.\n  -y: Short beta name." },
-        { nameof(IPrefixFieldArgs), Parser.Document<IPrefixFieldArgs>("cmd"), "cmd xxx: Prefix field command.\n  --field: Field value." },
-        { nameof(PrefixFieldArgs), Parser.Document<PrefixFieldArgs>("cmd"), "cmd xxx: Prefix field command.\n  --field: Field value." },
+        { nameof(BoolFlags), Parser.Document<BoolFlags>("cmd"), "Usage: cmd [options]\n\n    Boolean flags command.\n\nOptions:\n    -a\n        Enables flag A.\n\n    -b\n        Enables flag B." },
+        { nameof(StringArrayOptions), Parser.Document<StringArrayOptions>("cmd"), "Usage: cmd [options]\n\n    String array options command.\n\nOptions:\n    -x, --xval <arg>\n        Adds an X value." },
+        { nameof(PositionalArrayArgs), Parser.Document<PositionalArrayArgs>("cmd"), "Usage: cmd <input...>\n\n    Positional array command.\n\nArguments:\n    <input...>\n        Input values." },
+        { nameof(MyArgs), Parser.Document<MyArgs>("cmd"), "Usage: cmd [options]\n\n    Nullable depth command.\n\nOptions:\n    -d, --max-depth <arg>\n        Maximum depth for recursive traversal." },
+        { nameof(ShortNumericArgs), Parser.Document<ShortNumericArgs>("cmd"), "Usage: cmd [options]\n\n    Numeric short command.\n\nOptions:\n    -<number>\n        Numeric value." },
+        { nameof(LetterAndDigitBoolFlags), Parser.Document<LetterAndDigitBoolFlags>("cmd"), "Usage: cmd [options]\n\n    Letter and digit flags command.\n\nOptions:\n    -x\n        Enables X.\n\n    -4\n        Enables four." },
+        { nameof(INestedChoiceArgs), Parser.Document<INestedChoiceArgs>("cmd"), "Choices:\n    sub B First nested sub-choice.\n\n    sub C Second nested sub-choice.\n\n    A     Direct nested choice." },
+        { nameof(INestedChoiceSubArgs), Parser.Document<INestedChoiceSubArgs>("cmd"), "Nested sub-command group.\n\nChoices:\n    B First nested sub-choice.\n\n    C Second nested sub-choice." },
+        { nameof(NestedChoiceArgs), Parser.Document<NestedChoiceArgs>("cmd"), "Usage: cmd A\n\n    Direct nested choice." },
+        { nameof(NestedChoiceSubArgs1), Parser.Document<NestedChoiceSubArgs1>("cmd"), "Usage: cmd B\n\n    First nested sub-choice." },
+        { nameof(NestedChoiceSubArgs2), Parser.Document<NestedChoiceSubArgs2>("cmd"), "Usage: cmd C\n\n    Second nested sub-choice." },
+        { nameof(INestedChoiceWithMembersArgs), Parser.Document<INestedChoiceWithMembersArgs>("cmd"), "Choices:\n    sub B First sub-choice with members.\n\n    sub C Second sub-choice with members.\n\n    A     Direct choice with members." },
+        { nameof(INestedChoiceWithMembersSubArgs), Parser.Document<INestedChoiceWithMembersSubArgs>("cmd"), "Nested member sub-command group.\n\nChoices:\n    B First sub-choice with members.\n\n    C Second sub-choice with members." },
+        { nameof(NestedChoiceWithMembersArgs), Parser.Document<NestedChoiceWithMembersArgs>("cmd"), "Usage: cmd A [options] <direct-pos?>\n\n    Direct choice with members.\n\nArguments:\n    <direct-pos?>\n        Direct positional value.\n\nOptions:\n    --direct <arg>\n        Direct named value." },
+        { nameof(NestedChoiceWithMembersSubArgs1), Parser.Document<NestedChoiceWithMembersSubArgs1>("cmd"), "Usage: cmd B [options] <first-pos?>\n\n    First sub-choice with members.\n\nArguments:\n    <first-pos?>\n        First positional value.\n\nOptions:\n    --first <arg>\n        First named value." },
+        { nameof(NestedChoiceWithMembersSubArgs2), Parser.Document<NestedChoiceWithMembersSubArgs2>("cmd"), "Usage: cmd C [options] <second-pos?>\n\n    Second sub-choice with members.\n\nArguments:\n    <second-pos?>\n        Second positional value.\n\nOptions:\n    --second <arg>\n        Second named value." },
+        { nameof(ILongOptionChoiceArgs), Parser.Document<ILongOptionChoiceArgs>("cmd"), "Choices:\n    --alpha Alpha command.\n\n    --beta  Beta command." },
+        { nameof(LongOptionChoiceAlphaArgs), Parser.Document<LongOptionChoiceAlphaArgs>("cmd"), "Usage: cmd --alpha [options] <alpha-pos?>\n\n    Alpha command.\n\nArguments:\n    <alpha-pos?>\n        Alpha positional value.\n\nOptions:\n    --alpha\n        Alpha command.\n\n    --alpha-name <arg>\n        Alpha name." },
+        { nameof(LongOptionChoiceBetaArgs), Parser.Document<LongOptionChoiceBetaArgs>("cmd"), "Usage: cmd --beta [options] <beta-pos?>\n\n    Beta command.\n\nArguments:\n    <beta-pos?>\n        Beta positional value.\n\nOptions:\n    --beta\n        Beta command.\n\n    --beta-name <arg>\n        Beta name." },
+        { nameof(IShortOptionChoiceArgs), Parser.Document<IShortOptionChoiceArgs>("cmd"), "Choices:\n    -a Short alpha command.\n\n    -b Short beta command." },
+        { nameof(ShortOptionChoiceAlphaArgs), Parser.Document<ShortOptionChoiceAlphaArgs>("cmd"), "Usage: cmd -a [options] <short-alpha-pos?>\n\n    Short alpha command.\n\nArguments:\n    <short-alpha-pos?>\n        Short alpha positional value.\n\nOptions:\n    -a\n        Short alpha command.\n\n    -x <arg>\n        Short alpha name." },
+        { nameof(ShortOptionChoiceBetaArgs), Parser.Document<ShortOptionChoiceBetaArgs>("cmd"), "Usage: cmd -b [options] <short-beta-pos?>\n\n    Short beta command.\n\nArguments:\n    <short-beta-pos?>\n        Short beta positional value.\n\nOptions:\n    -b\n        Short beta command.\n\n    -y <arg>\n        Short beta name." },
+        { nameof(IPrefixFieldArgs), Parser.Document<IPrefixFieldArgs>("cmd"), "Choices:\n    xxx Prefix field command.\n\nOptions:\n    --field <arg>\n        Field value." },
+        { nameof(PrefixFieldArgs), Parser.Document<PrefixFieldArgs>("cmd"), "Usage: cmd xxx [options]\n\n    Prefix field command.\n\nOptions:\n    --field <arg>\n        Field value." },
     };
+
+    [Fact]
+    public void DocumentsSelectedChoiceByPath()
+    {
+        Assert.Equal(
+            Parser.Document<NestedChoiceWithMembersSubArgs1>("cmd").Replace("cmd B", "cmd sub B"),
+            Parser.Document<INestedChoiceWithMembersArgs>("cmd", new[] { "sub", "B" }));
+
+        Assert.Equal(
+            Parser.Document<INestedChoiceWithMembersSubArgs>("cmd"),
+            Parser.Document<INestedChoiceWithMembersArgs>("cmd", new[] { "sub" }));
+
+        Assert.Throws<System.ArgumentException>(
+            () => Parser.Document<INestedChoiceWithMembersArgs>("cmd", new[] { "sub", "Z" }));
+    }
+
+    [Fact]
+    public void DocumentsLongTextsWrappedAt72Columns()
+    {
+        const string expected =
+            "Choices:\n" +
+            "    <no option> Default command whose documentation is long enough to be\n" +
+            "                split over several lines of help.\n" +
+            "\n" +
+            "    --wrapped   Wrapped command.\n" +
+            "\n" +
+            "Options:\n" +
+            "    -v, --verbose\n" +
+            "        Verbose output with a documentation text that is long enough to\n" +
+            "        be split over several lines of help.";
+
+        Assert.Equal(expected.Replace("\n", System.Environment.NewLine), Parser.Document<IWrapChoiceArgs>("cmd"));
+    }
 
     [Theory]
     [MemberData(nameof(DocumentationCases))]
@@ -615,4 +648,24 @@ public partial record PrefixFieldArgs : IPrefixFieldArgs
 {
     [Argument("Field value.", Long = "field")]
     public string[] Field { get; init; } = System.Array.Empty<string>();
+}
+
+[Choice(typeof(WrapDefaultArgs))]
+[Choice(typeof(WrapNamedArgs))]
+public partial interface IWrapChoiceArgs
+{
+}
+
+[Arguments("Default command whose documentation is long enough to be split over several lines of help.")]
+public partial record WrapDefaultArgs : IWrapChoiceArgs
+{
+    [Argument("Verbose output with a documentation text that is long enough to be split over several lines of help.", Short = 'v', Long = "verbose")]
+    public bool Verbose { get; init; }
+}
+
+[Arguments("Wrapped command.", Long = "wrapped")]
+public partial record WrapNamedArgs : IWrapChoiceArgs
+{
+    [Argument("Verbose output with a documentation text that is long enough to be split over several lines of help.", Short = 'v', Long = "verbose")]
+    public bool Verbose { get; init; }
 }

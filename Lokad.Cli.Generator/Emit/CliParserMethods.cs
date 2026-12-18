@@ -9,6 +9,6 @@ namespace Lokad.Cli.Generator.Emit
         Parse = 1,
         Tokenize = 2,
         ParseTokenized = 4,
-        Document = 8
+        Help = 8
     }
 }

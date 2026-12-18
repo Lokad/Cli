@@ -36,9 +36,14 @@ partial record TokenizationOptions : global::Lokad.Cli.ICliParsed<global::Test.T
         return ParseTokenizedCore__Cli(arguments);
     }
 
-    public static string Document(string commandName)
+    static global::Lokad.Cli.CliHelp global::Lokad.Cli.ICliParsed<global::Test.TokenizationOptions>.Help()
     {
-        return DocumentCore__Cli(commandName);
+        return new global::Lokad.Cli.CliHelp(
+            @"--mode",
+            @"Tokenization mode.",
+            new global::Lokad.Cli.CliHelpEntry[] { new global::Lokad.Cli.CliHelpEntry(@"<number...>", @"<number...>", @"Numbers."), new global::Lokad.Cli.CliHelpEntry(@"<label>", @"<label>", @"Label.") },
+            new global::Lokad.Cli.CliHelpEntry[] { new global::Lokad.Cli.CliHelpEntry(@"mode|m", @"-m, --mode", @"Tokenization mode."), new global::Lokad.Cli.CliHelpEntry(@"from-ctor|c", @"-c, --from-ctor <arg>", @"Constructor property value."), new global::Lokad.Cli.CliHelpEntry(@"raw-param|p", @"-p, --raw-param <arg>", @"Raw constructor parameter."), new global::Lokad.Cli.CliHelpEntry(@"verbose,chatty|v,V", @"-v, -V, --verbose, --chatty", @"Enable verbose output."), new global::Lokad.Cli.CliHelpEntry(@"||#", @"-<number>", @"Numeric depth."), new global::Lokad.Cli.CliHelpEntry(@"field|f", @"-f, --field <arg>", @"Field value."), new global::Lokad.Cli.CliHelpEntry(@"optional|", @"--optional <arg>", @"Optional reference value."), new global::Lokad.Cli.CliHelpEntry(@"format|o", @"-o[style], --format[=style]", @"Optional attached value."), new global::Lokad.Cli.CliHelpEntry(@"flag-value|", @"--flag-value[=bool]", @"Optional flag values."), new global::Lokad.Cli.CliHelpEntry(@"code|e", @"-e, --code <arg>", @"Code boundary."), new global::Lokad.Cli.CliHelpEntry(@"help|h", @"-h, --help", @"Help.") },
+            global::System.Array.Empty<global::Lokad.Cli.CliHelp>());
     }
 
     private static global::Lokad.Cli.TokenizedArguments TokenizeCore__Cli(global::System.Collections.Generic.IReadOnlyList<string> arguments)
@@ -337,26 +342,6 @@ partial record TokenizationOptions : global::Lokad.Cli.ICliParsed<global::Test.T
             Code = arg10Value,
             Help = arg11Value,
         };
-    }
-
-    private static string DocumentCore__Cli(string commandName)
-    {
-        if (commandName == null) throw new global::System.ArgumentNullException(nameof(commandName));
-
-        var lines = new global::System.Collections.Generic.List<string> { commandName + @" --mode" + @" <number...>" + @" <label>" + @": Tokenization mode." };
-        lines.Add(@"  --from-ctor, -c: Constructor property value.");
-        lines.Add(@"  --raw-param, -p: Raw constructor parameter.");
-        lines.Add(@"  --verbose, --chatty, -v, -V: Enable verbose output.");
-        lines.Add(@"  -<number>: Numeric depth.");
-        lines.Add(@"  --field, -f: Field value.");
-        lines.Add(@"  --optional: Optional reference value.");
-        lines.Add(@"  <number...>: Numbers.");
-        lines.Add(@"  <label>: Label.");
-        lines.Add(@"  --format[=style], -o[style]: Optional attached value.");
-        lines.Add(@"  --flag-value[=bool]: Optional flag values.");
-        lines.Add(@"  --code, -e: Code boundary.");
-        lines.Add(@"  --help, -h: Help.");
-        return string.Join(global::System.Environment.NewLine, lines);
     }
 
 

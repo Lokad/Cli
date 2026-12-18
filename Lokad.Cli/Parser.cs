@@ -108,15 +108,34 @@ namespace Lokad.Cli
         }
 
         /// <summary>
-        ///     Generates line-by-line documentation for the requested generated argument type.
+        ///     Generates help for the requested generated argument type.
+        ///     A choice type is documented as a block of choices followed by the options common to all choices;
+        ///     a concrete type is documented as a single command (usage, description, arguments, options).
         /// </summary>
         /// <param name="commandName"> Root command name shown in the generated documentation. </param>
         /// <typeparam name="T"> Generated argument type. </typeparam>
-        /// <returns> Generated command documentation. </returns>
+        /// <returns> Generated help. </returns>
         public static string Document<T>(string commandName)
             where T : ICliParsed<T>
         {
-            return T.Document(commandName);
+            return HelpFormatter.Format(T.Help(), commandName, null);
+        }
+
+        /// <summary>
+        ///     Generates help for the choice of <typeparamref name="T"/> selected by a path of discriminators,
+        ///     without parsing: for instance <c>["sub", "B"]</c> documents <c>cmd sub B</c> in single-mode.
+        /// </summary>
+        /// <param name="commandName"> Root command name shown in the generated documentation. </param>
+        /// <param name="path"> Discriminators (prefix, <c>--long</c> or <c>-s</c>) leading to the choice. </param>
+        /// <typeparam name="T"> Generated argument type. </typeparam>
+        /// <returns> Generated help. </returns>
+        /// <exception cref="ArgumentException"> No choice matches <paramref name="path"/>. </exception>
+        public static string Document<T>(string commandName, IReadOnlyList<string> path)
+            where T : ICliParsed<T>
+        {
+            if (path == null) throw new ArgumentNullException(nameof(path));
+
+            return HelpFormatter.Format(T.Help(), commandName, path);
         }
     }
 }

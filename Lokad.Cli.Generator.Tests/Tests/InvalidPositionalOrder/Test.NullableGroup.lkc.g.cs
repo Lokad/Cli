@@ -33,9 +33,14 @@ partial record NullableGroup : global::Lokad.Cli.ICliParsed<global::Test.Nullabl
         return ParseTokenizedCore__Cli(arguments);
     }
 
-    public static string Document(string commandName)
+    public static global::Lokad.Cli.CliHelp Help()
     {
-        return DocumentCore__Cli(commandName);
+        return new global::Lokad.Cli.CliHelp(
+            null,
+            @"Nullable group leaf.",
+            new global::Lokad.Cli.CliHelpEntry[] { new global::Lokad.Cli.CliHelpEntry(@"<Limit?>", @"<Limit?>", @"Limit.") },
+            global::System.Array.Empty<global::Lokad.Cli.CliHelpEntry>(),
+            global::System.Array.Empty<global::Lokad.Cli.CliHelp>());
     }
 
     private static global::Lokad.Cli.TokenizedArguments TokenizeCore__Cli(global::System.Collections.Generic.IReadOnlyList<string> arguments)
@@ -100,15 +105,6 @@ partial record NullableGroup : global::Lokad.Cli.ICliParsed<global::Test.Nullabl
         }
 
         return new global::Test.NullableGroup((int?)(arg0Seen ? arg0Value : default(global::System.Nullable<int>)));
-    }
-
-    private static string DocumentCore__Cli(string commandName)
-    {
-        if (commandName == null) throw new global::System.ArgumentNullException(nameof(commandName));
-
-        var lines = new global::System.Collections.Generic.List<string> { commandName + @" <Limit?>" + @": Nullable group leaf." };
-        lines.Add(@"  <Limit?>: Limit.");
-        return string.Join(global::System.Environment.NewLine, lines);
     }
 
 

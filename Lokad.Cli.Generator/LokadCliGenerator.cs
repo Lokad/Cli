@@ -134,7 +134,7 @@ namespace Lokad.Cli.Generator
             foreach (var inherited in typeSymbol.AllInterfaces)
                 ReserveNames(inherited);
             var explicitParserMethods = CliParserMethods.None;
-            foreach (var method in new[] { CliParserMethods.Parse, CliParserMethods.Tokenize, CliParserMethods.ParseTokenized, CliParserMethods.Document })
+            foreach (var method in new[] { CliParserMethods.Parse, CliParserMethods.Tokenize, CliParserMethods.ParseTokenized, CliParserMethods.Help })
                 if (existingNames.Contains(method.ToString()))
                     explicitParserMethods |= method;
             var implementationSuffix = "__Cli";

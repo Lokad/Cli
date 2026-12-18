@@ -38,9 +38,9 @@ $@"#nullable enable
         return ParseTokenizedCore{type.ImplementationSuffix}(arguments);
     }}
 
-    {GetParserMethodDeclaration(CliParserMethods.Document, "string", "string commandName")}
+    {GetParserMethodDeclaration(CliParserMethods.Help, "global::Lokad.Cli.CliHelp", string.Empty)}
     {{
-        return DocumentCore{type.ImplementationSuffix}(commandName);
+{EmitHelpBody(type)}
     }}
 
     private static global::Lokad.Cli.TokenizedArguments TokenizeCore{type.ImplementationSuffix}(global::System.Collections.Generic.IReadOnlyList<string> arguments)
@@ -704,7 +704,7 @@ $@"#nullable enable
         private static string EmitParseHelpers(CliTypeInfo type)
         {
             var lines = new System.Text.StringBuilder();
-            lines.Append(EmitDocumentHelpers(type));
+            lines.Append(EmitHelpHelpers(type));
 
             if (type.Choices.Length > 0)
             {
@@ -803,119 +803,131 @@ $@"#nullable enable
             }
         }
 
-        private static string EmitDocumentHelpers(CliTypeInfo type)
+        /// <summary> Emits the body of the generated Help method. </summary>
+        internal static string EmitHelpBody(CliTypeInfo type)
         {
-            var lines = new System.Text.StringBuilder();
+            var text = new System.Text.StringBuilder();
+            text.AppendLine("        return new global::Lokad.Cli.CliHelp(");
+            text.Append("            ")
+                .Append(type.Discriminator == null ? "null" : FormatStringLiteral(type.Discriminator.Display))
+                .AppendLine(",");
+            text.Append("            ").Append(FormatStringLiteral(type.Documentation ?? string.Empty)).AppendLine(",");
 
-            lines.Append("    private static string DocumentCore").Append(type.ImplementationSuffix).AppendLine("(string commandName)");
-            lines.AppendLine("    {");
-            lines.AppendLine("        if (commandName == null) throw new global::System.ArgumentNullException(nameof(commandName));");
-            lines.AppendLine();
+            var positionals = new System.Collections.Generic.List<string>();
+            var options = new System.Collections.Generic.List<string>();
 
-            if (type.Choices.Length > 0)
+            if (type.Discriminator != null && (type.Discriminator.LongOption != null || type.Discriminator.ShortOption != '\0'))
             {
-                lines.Append("        var documentedCommandName = ")
-                    .Append(GetDocumentedCommandNameExpression(type, "commandName"))
-                    .AppendLine(";");
-                lines.AppendLine("        var lines = new global::System.Collections.Generic.List<string>();");
-                if (type.Documentation != null)
+                var duplicated = false;
+                foreach (var argument in type.Arguments)
                 {
-                    lines.Append("        lines.Add(").Append(GetDocumentationLineExpression("documentedCommandName")).AppendLine(");");
+                    if ((type.Discriminator.LongOption != null && System.Linq.Enumerable.Contains(argument.Options.LongOptions, type.Discriminator.LongOption)) ||
+                        (type.Discriminator.ShortOption != '\0' && System.Linq.Enumerable.Contains(argument.Options.ShortOptions, type.Discriminator.ShortOption)))
+                        duplicated = true;
                 }
 
-                lines.AppendLine("        string documentation;");
-                for (var i = 0; i < type.Choices.Length; i++)
+                if (!duplicated)
                 {
-                    lines.Append("        documentation = DocumentChoice").Append(type.ImplementationSuffix).Append('<')
-                        .Append(type.Choices[i].TypeName.FullName)
-                        .AppendLine(">(documentedCommandName);");
-                    lines.AppendLine("        if (documentation.Length > 0)");
-                    lines.AppendLine("            lines.Add(documentation);");
+                    var longOptions = string.IsNullOrEmpty(type.Discriminator.LongOption)
+                        ? System.Array.Empty<string>() : new[] { type.Discriminator.LongOption! };
+                    var shortOptions = type.Discriminator.ShortOption == '\0'
+                        ? System.Array.Empty<char>() : new[] { type.Discriminator.ShortOption };
+                    options.Add(FormatHelpEntry(
+                        GetOptionKey(longOptions, shortOptions),
+                        GetOptionLabel(longOptions, shortOptions, false, false, false, null),
+                        type.Documentation ?? string.Empty));
                 }
+            }
 
-                lines.AppendLine("        return string.Join(global::System.Environment.NewLine, lines);");
+            foreach (var argument in type.Arguments)
+            {
+                if (!argument.IsOption)
+                {
+                    var placeholder = GetPositionalDocumentationPlaceholder(argument);
+                    positionals.Add(FormatHelpEntry(placeholder, placeholder, argument.Documentation));
+                }
+                else
+                {
+                    options.Add(FormatHelpEntry(
+                        GetOptionKey(argument.Options.LongOptions, argument.Options.ShortOptions) + (argument.ShortNumeric ? "|#" : string.Empty),
+                        GetOptionLabel(argument.Options.LongOptions, argument.Options.ShortOptions, !argument.IsBoolean,
+                            argument.IsOptionalValue, argument.ShortNumeric, argument.DocumentationName),
+                        argument.Documentation));
+                }
+            }
+
+            text.Append("            ").Append(FormatHelpEntryArray(positionals)).AppendLine(",");
+            text.Append("            ").Append(FormatHelpEntryArray(options)).AppendLine(",");
+
+            if (type.Choices.Length == 0)
+            {
+                text.Append("            global::System.Array.Empty<global::Lokad.Cli.CliHelp>());");
             }
             else
             {
-                lines.Append("        var lines = new global::System.Collections.Generic.List<string> { ")
-                    .Append(GetDocumentationLineExpression(GetDocumentedCommandNameExpression(type, "commandName")))
-                    .AppendLine(" };");
-
-                foreach (var argument in type.Arguments)
-                {
-                    lines.Append("        lines.Add(")
-                        .Append(FormatStringLiteral("  " + GetArgumentDocumentationLabel(argument) + ": " + argument.Documentation))
-                        .AppendLine(");");
-                }
-
-                lines.AppendLine("        return string.Join(global::System.Environment.NewLine, lines);");
+                text.AppendLine("            new global::Lokad.Cli.CliHelp[]");
+                text.AppendLine("            {");
+                foreach (var choice in type.Choices)
+                    text.Append("                HelpOf").Append(type.ImplementationSuffix).Append('<').Append(choice.TypeName.FullName).AppendLine(">(),");
+                text.Append("            });");
             }
 
-            lines.AppendLine("    }");
-
-            if (type.Choices.Length > 0)
-            {
-                lines.AppendLine();
-                lines.AppendLine($@"    private static string DocumentChoice{type.ImplementationSuffix}<TChoice>(string commandName)
-        where TChoice : global::Lokad.Cli.ICliParsed<TChoice>
-    {{
-        return TChoice.Document(commandName);
-    }}");
-            }
-
-            return lines.ToString().TrimEnd();
-
-            string GetDocumentationLineExpression(string commandNameExpression) => string.IsNullOrEmpty(type.Documentation)
-                ? commandNameExpression
-                : commandNameExpression + " + " + FormatStringLiteral(": " + type.Documentation);
-        }
-
-        private static string GetDocumentedCommandNameExpression(CliTypeInfo type, string commandNameExpression)
-        {
-            var text = new System.Text.StringBuilder(commandNameExpression);
-            if (type.Discriminator == null)
-            {
-                AppendPositionalDocumentationNames(type, text);
-                return text.ToString();
-            }
-
-            text.Append(" + ").Append(FormatStringLiteral(" " + type.Discriminator.Display));
-            AppendPositionalDocumentationNames(type, text);
             return text.ToString();
         }
 
-        private static void AppendPositionalDocumentationNames(CliTypeInfo type, System.Text.StringBuilder text)
+        /// <summary> Emits the helper used to obtain the help of nested choices. </summary>
+        internal static string EmitHelpHelpers(CliTypeInfo type)
         {
-            foreach (var argument in type.Arguments)
-            {
-                if (argument.IsOption)
-                    continue;
+            if (type.Choices.Length == 0) return string.Empty;
 
-                text.Append(" + ")
-                    .Append(FormatStringLiteral(" " + GetPositionalDocumentationPlaceholder(argument)));
-            }
+            return $@"    private static global::Lokad.Cli.CliHelp HelpOf{type.ImplementationSuffix}<TChoice>()
+        where TChoice : global::Lokad.Cli.ICliParsed<TChoice>
+    {{
+        return TChoice.Help();
+    }}";
         }
 
-        private static string GetArgumentDocumentationLabel(CliArgumentInfo argument)
+        /// <summary> Emits the construction of one help entry. </summary>
+        internal static string FormatHelpEntry(string key, string label, string documentation)
         {
-            if (argument.Options.Labels.Count > 0)
-            {
-                if (argument.IsOptionalValue)
-                {
-                    var names = new System.Collections.Generic.List<string>();
-                    var valueName = GetDocumentationName(argument);
-                    foreach (var label in argument.Options.Labels)
-                        names.Add(label + (label.StartsWith("--", StringComparison.Ordinal) ? "[=" : "[") + valueName + "]");
-                    return string.Join(", ", names);
-                }
-                var labels = string.Join(", ", argument.Options.Labels);
-                return argument.ShortNumeric ? labels + ", " + CliArgumentInfo.NumericShortLabel : labels;
-            }
+            return "new global::Lokad.Cli.CliHelpEntry(" + FormatStringLiteral(key) + ", " +
+                   FormatStringLiteral(label) + ", " + FormatStringLiteral(documentation) + ")";
+        }
 
-            if (argument.ShortNumeric)
-                return CliArgumentInfo.NumericShortLabel;
+        /// <summary> Emits an array of help entries. </summary>
+        internal static string FormatHelpEntryArray(System.Collections.Generic.List<string> entries)
+        {
+            if (entries.Count == 0)
+                return "global::System.Array.Empty<global::Lokad.Cli.CliHelpEntry>()";
 
-            return GetPositionalDocumentationPlaceholder(argument);
+            return "new global::Lokad.Cli.CliHelpEntry[] { " + string.Join(", ", entries) + " }";
+        }
+
+        /// <summary> Identity of an option, used to match it across choices. </summary>
+        internal static string GetOptionKey(System.Collections.Generic.IReadOnlyList<string> longOptions, System.Collections.Generic.IReadOnlyList<char> shortOptions)
+        {
+            return string.Join(",", longOptions) + "|" + string.Join(",", shortOptions);
+        }
+
+        /// <summary> Label of an option as shown in the help: short names first, then long names. </summary>
+        internal static string GetOptionLabel(
+            System.Collections.Generic.IReadOnlyList<string> longOptions,
+            System.Collections.Generic.IReadOnlyList<char> shortOptions,
+            bool takesValue, bool optionalValue, bool shortNumeric, string? valueName)
+        {
+            var value = string.IsNullOrEmpty(valueName) ? "arg" : valueName;
+            var names = new System.Collections.Generic.List<string>();
+            foreach (var name in shortOptions)
+                names.Add("-" + name + (takesValue && optionalValue ? "[" + value + "]" : string.Empty));
+            foreach (var name in longOptions)
+                names.Add("--" + name + (takesValue && optionalValue ? "[=" + value + "]" : string.Empty));
+            if (shortNumeric)
+                names.Add(CliArgumentInfo.NumericShortLabel);
+
+            var label = string.Join(", ", names);
+            return takesValue && !optionalValue && !shortNumeric
+                ? label + " <" + value + ">"
+                : label;
         }
 
         private static string GetPositionalDocumentationPlaceholder(CliArgumentInfo argument)

@@ -33,9 +33,14 @@ partial record ListCommand : global::Lokad.Cli.ICliParsed<global::Test.ListComma
         return ParseTokenizedCore__Cli(arguments);
     }
 
-    public static string Document(string commandName)
+    public static global::Lokad.Cli.CliHelp Help()
     {
-        return DocumentCore__Cli(commandName);
+        return new global::Lokad.Cli.CliHelp(
+            @"list",
+            @"List command.",
+            global::System.Array.Empty<global::Lokad.Cli.CliHelpEntry>(),
+            global::System.Array.Empty<global::Lokad.Cli.CliHelpEntry>(),
+            global::System.Array.Empty<global::Lokad.Cli.CliHelp>());
     }
 
     private static global::Lokad.Cli.TokenizedArguments TokenizeCore__Cli(global::System.Collections.Generic.IReadOnlyList<string> arguments)
@@ -95,11 +100,5 @@ partial record ListCommand : global::Lokad.Cli.ICliParsed<global::Test.ListComma
         return new global::Test.ListCommand();
     }
 
-    private static string DocumentCore__Cli(string commandName)
-    {
-        if (commandName == null) throw new global::System.ArgumentNullException(nameof(commandName));
 
-        var lines = new global::System.Collections.Generic.List<string> { commandName + @" list" + @": List command." };
-        return string.Join(global::System.Environment.NewLine, lines);
-    }
 }

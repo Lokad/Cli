@@ -35,10 +35,9 @@ namespace Lokad.Cli
         static abstract T ParseTokenized(TokenizedArguments arguments);
 
         /// <summary>
-        ///     Generates line-by-line command documentation for <typeparamref name="T"/>.
+        ///     Describes <typeparamref name="T"/> for help generation.
         /// </summary>
-        /// <param name="commandName"> Root command name shown in the generated documentation. </param>
-        /// <returns> Generated command documentation. </returns>
-        static abstract string Document(string commandName);
+        /// <returns> Help metadata of the type and, for a choice, of its nested choices. </returns>
+        static abstract CliHelp Help();
     }
 }

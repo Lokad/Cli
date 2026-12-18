@@ -33,9 +33,14 @@ partial record CommonOptions : global::Lokad.Cli.ICliParsed<global::Test.CommonO
         return ParseTokenizedCore__Cli(arguments);
     }
 
-    public static string Document(string commandName)
+    public static global::Lokad.Cli.CliHelp Help()
     {
-        return DocumentCore__Cli(commandName);
+        return new global::Lokad.Cli.CliHelp(
+            null,
+            @"Common options.",
+            global::System.Array.Empty<global::Lokad.Cli.CliHelpEntry>(),
+            new global::Lokad.Cli.CliHelpEntry[] { new global::Lokad.Cli.CliHelpEntry(@"timeout|", @"--timeout <arg>", @"Timeout."), new global::Lokad.Cli.CliHelpEntry(@"|v", @"-v", @"Verbose.") },
+            global::System.Array.Empty<global::Lokad.Cli.CliHelp>());
     }
 
     private static global::Lokad.Cli.TokenizedArguments TokenizeCore__Cli(global::System.Collections.Generic.IReadOnlyList<string> arguments)
@@ -120,16 +125,6 @@ partial record CommonOptions : global::Lokad.Cli.ICliParsed<global::Test.CommonO
             throw new global::Lokad.Cli.ParseException(@"missing option `--timeout`");
 
         return new global::Test.CommonOptions((int)(arg0Value), (bool)(arg1Value));
-    }
-
-    private static string DocumentCore__Cli(string commandName)
-    {
-        if (commandName == null) throw new global::System.ArgumentNullException(nameof(commandName));
-
-        var lines = new global::System.Collections.Generic.List<string> { commandName + @": Common options." };
-        lines.Add(@"  --timeout: Timeout.");
-        lines.Add(@"  -v: Verbose.");
-        return string.Join(global::System.Environment.NewLine, lines);
     }
 
 

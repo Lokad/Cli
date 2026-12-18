@@ -33,9 +33,14 @@ partial record CopyArgs : global::Lokad.Cli.ICliParsed<global::Test.CopyArgs>
         return ParseTokenizedCore__Cli(arguments);
     }
 
-    public static string Document(string commandName)
+    public static global::Lokad.Cli.CliHelp Help()
     {
-        return DocumentCore__Cli(commandName);
+        return new global::Lokad.Cli.CliHelp(
+            null,
+            @"Copy.",
+            new global::Lokad.Cli.CliHelpEntry[] { new global::Lokad.Cli.CliHelpEntry(@"<Input>", @"<Input>", @"Input.") },
+            new global::Lokad.Cli.CliHelpEntry[] { new global::Lokad.Cli.CliHelpEntry(@"timeout|", @"--timeout <arg>", @"Timeout."), new global::Lokad.Cli.CliHelpEntry(@"|v", @"-v", @"Verbose.") },
+            global::System.Array.Empty<global::Lokad.Cli.CliHelp>());
     }
 
     private static global::Lokad.Cli.TokenizedArguments TokenizeCore__Cli(global::System.Collections.Generic.IReadOnlyList<string> arguments)
@@ -131,17 +136,6 @@ partial record CopyArgs : global::Lokad.Cli.ICliParsed<global::Test.CopyArgs>
             throw new global::Lokad.Cli.ParseException(@"missing option `--timeout`");
 
         return new global::Test.CopyArgs((string)(arg0Value), (global::Test.CommonOptions)(new global::Test.CommonOptions((int)(arg1Value), (bool)(arg2Value))));
-    }
-
-    private static string DocumentCore__Cli(string commandName)
-    {
-        if (commandName == null) throw new global::System.ArgumentNullException(nameof(commandName));
-
-        var lines = new global::System.Collections.Generic.List<string> { commandName + @" <Input>" + @": Copy." };
-        lines.Add(@"  <Input>: Input.");
-        lines.Add(@"  --timeout: Timeout.");
-        lines.Add(@"  -v: Verbose.");
-        return string.Join(global::System.Environment.NewLine, lines);
     }
 
 

@@ -32,9 +32,14 @@ partial record GlobalArgs : global::Lokad.Cli.ICliParsed<global::GlobalArgs>
         return ParseTokenizedCore__Cli(arguments);
     }
 
-    public static string Document(string commandName)
+    public static global::Lokad.Cli.CliHelp Help()
     {
-        return DocumentCore__Cli(commandName);
+        return new global::Lokad.Cli.CliHelp(
+            null,
+            @"Global arguments.",
+            global::System.Array.Empty<global::Lokad.Cli.CliHelpEntry>(),
+            new global::Lokad.Cli.CliHelpEntry[] { new global::Lokad.Cli.CliHelpEntry(@"value|", @"--value <arg>", @"Value.") },
+            global::System.Array.Empty<global::Lokad.Cli.CliHelp>());
     }
 
     private static global::Lokad.Cli.TokenizedArguments TokenizeCore__Cli(global::System.Collections.Generic.IReadOnlyList<string> arguments)
@@ -109,15 +114,6 @@ partial record GlobalArgs : global::Lokad.Cli.ICliParsed<global::GlobalArgs>
             throw new global::Lokad.Cli.ParseException(@"missing option `--value`");
 
         return new global::GlobalArgs((int)(arg0Value));
-    }
-
-    private static string DocumentCore__Cli(string commandName)
-    {
-        if (commandName == null) throw new global::System.ArgumentNullException(nameof(commandName));
-
-        var lines = new global::System.Collections.Generic.List<string> { commandName + @": Global arguments." };
-        lines.Add(@"  --value: Value.");
-        return string.Join(global::System.Environment.NewLine, lines);
     }
 
 

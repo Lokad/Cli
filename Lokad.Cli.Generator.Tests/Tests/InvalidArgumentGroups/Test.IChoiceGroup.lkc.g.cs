@@ -33,9 +33,17 @@ partial interface IChoiceGroup : global::Lokad.Cli.ICliParsed<global::Test.IChoi
         return ParseTokenizedCore__Cli(arguments);
     }
 
-    static string global::Lokad.Cli.ICliParsed<global::Test.IChoiceGroup>.Document(string commandName)
+    static global::Lokad.Cli.CliHelp global::Lokad.Cli.ICliParsed<global::Test.IChoiceGroup>.Help()
     {
-        return DocumentCore__Cli(commandName);
+        return new global::Lokad.Cli.CliHelp(
+            null,
+            @"",
+            global::System.Array.Empty<global::Lokad.Cli.CliHelpEntry>(),
+            global::System.Array.Empty<global::Lokad.Cli.CliHelpEntry>(),
+            new global::Lokad.Cli.CliHelp[]
+            {
+                HelpOf__Cli<global::Test.PrefixOptions>(),
+            });
     }
 
     private static global::Lokad.Cli.TokenizedArguments TokenizeCore__Cli(global::System.Collections.Generic.IReadOnlyList<string> arguments)
@@ -75,23 +83,10 @@ partial interface IChoiceGroup : global::Lokad.Cli.ICliParsed<global::Test.IChoi
         throw new global::System.InvalidOperationException();
     }
 
-    private static string DocumentCore__Cli(string commandName)
-    {
-        if (commandName == null) throw new global::System.ArgumentNullException(nameof(commandName));
-
-        var documentedCommandName = commandName;
-        var lines = new global::System.Collections.Generic.List<string>();
-        string documentation;
-        documentation = DocumentChoice__Cli<global::Test.PrefixOptions>(documentedCommandName);
-        if (documentation.Length > 0)
-            lines.Add(documentation);
-        return string.Join(global::System.Environment.NewLine, lines);
-    }
-
-    private static string DocumentChoice__Cli<TChoice>(string commandName)
+    private static global::Lokad.Cli.CliHelp HelpOf__Cli<TChoice>()
         where TChoice : global::Lokad.Cli.ICliParsed<TChoice>
     {
-        return TChoice.Document(commandName);
+        return TChoice.Help();
     }
 
     private static TChoice ParseChoice__Cli<TChoice>(global::Lokad.Cli.TokenizedArguments arguments)

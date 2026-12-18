@@ -42,14 +42,48 @@ public partial record MyArgs
 }
 ``` 
 
-Documentation can be generated from the same metadata:
+Help can be generated from the same metadata:
 
 ```csharp
-var documentation = Lokad.Cli.Parser.Document<MyArgs>("appname");
+var help = Lokad.Cli.Parser.Document<MyArgs>("appname");
 ```
 
-This produces line-oriented documentation that starts with a usage line such as `appname <input>`.
-Optional positional arguments are shown as `<input?>`; multiple-arity positional arguments are shown as `<input...>`.
+For a concrete arguments type (single-mode), the help contains a usage line such as `Usage: appname [options] <input>`,
+the description, an `Arguments:` block for positional arguments (`<input?>` when optional, `<input...>` when
+repeated) and an `Options:` block for named options (including the discriminator option, if any):
+
+```
+Usage: appname [options] <input>
+
+    Runs the application.
+
+Arguments:
+    <input>
+        Input file to process.
+
+Options:
+    -d, --max-depth <arg>
+        Maximum depth for recursive traversal.
+```
+
+For a choice interface (multi-mode), the help lists every choice (sub-choices listed in full, a choice without
+discriminator shown as `<no option>`), followed by the options common to all choices:
+
+```
+Choices:
+    <no option> Default command.
+
+    sub B       First sub-choice.
+
+    --alpha     Alpha command.
+
+Options:
+    -v, --verbose
+        Verbose output.
+```
+
+Text is wrapped at 72 columns. To show the single-mode help of one choice without parsing (e.g. for `appname sub B --help`),
+pass the discriminators leading to it: `Parser.Document<IMyArgs>("appname", new[] { "sub", "B" })`.
 
 The parsing is performed based on a list of string arguments: 
 

@@ -91,7 +91,7 @@ public class RuntimeApiTests
             throw new System.NotImplementedException();
         }
 
-        public static string Document(string commandName)
+        public static CliHelp Help()
         {
             throw new System.NotImplementedException();
         }
@@ -123,7 +123,7 @@ public class RuntimeApiTests
             throw new System.NotImplementedException();
         }
 
-        public static string Document(string commandName)
+        public static CliHelp Help()
         {
             throw new System.NotImplementedException();
         }

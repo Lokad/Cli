@@ -116,15 +116,15 @@ public sealed class CollectionCommandTests
     [Fact]
     public void DocumentsCollectionsWithTheSameLabelsAsArrays()
     {
-        var expected = string.Join(Environment.NewLine, new[]
-        {
-            "cmd <id...>: Collection command.",
-            "  <id...>: Identifiers.",
-            "  --xval, -x: Adds an X value.",
-            "  --number, --num, -n, -N: Numeric values.",
-            "  --flag-value: Boolean values.",
-            "  --optional-number: Nullable numeric values."
-        });
+        var expected = (
+            "Usage: cmd [options] <id...>\n\n" +
+            "    Collection command.\n\n" +
+            "Arguments:\n    <id...>\n        Identifiers.\n\n" +
+            "Options:\n" +
+            "    -x, --xval <arg>\n        Adds an X value.\n\n" +
+            "    -n, -N, --number, --num <arg>\n        Numeric values.\n\n" +
+            "    --flag-value <arg>\n        Boolean values.\n\n" +
+            "    --optional-number <arg>\n        Nullable numeric values.").Replace("\n", Environment.NewLine);
 
         Assert.Equal(expected, Parser.Document<ListCollectionArgs>("cmd"));
         Assert.Equal(expected, Parser.Document<MemoryCollectionArgs>("cmd"));

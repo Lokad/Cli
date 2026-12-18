@@ -128,7 +128,7 @@ public sealed class OptionalValueCommandTests
     [Fact]
     public void DocumentsTheOptionalAttachedValueForEveryAlias()
     {
-        Assert.Contains("--format[=style], --style[=style], -F[style], -U[style]: Format.", Parser.Document<OptionalValueArgs>("app"));
+        Assert.Contains("-F[style], -U[style], --format[=style], --style[=style]" + Environment.NewLine + "        Format.", Parser.Document<OptionalValueArgs>("app"));
     }
 
     [Fact]

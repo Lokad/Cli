@@ -69,12 +69,12 @@ public sealed class ArgumentGroupCommandTests
     public void DocumentsEachLeafInsteadOfTheGroupOperand()
     {
         var documentation = Parser.Document<GroupCopyArgs>("app");
-        Assert.StartsWith("app copy <Input> <Output>: Copy.", documentation);
+        Assert.StartsWith("Usage: app copy [options] <Input> <Output>", documentation);
         Assert.Equal(1, documentation.Split(Environment.NewLine).Count(line => line.Contains("--timeout")));
         Assert.Equal(1, documentation.Split(Environment.NewLine).Count(line => line.Contains("--verbose")));
         Assert.DoesNotContain("<Common>", documentation);
         Assert.DoesNotContain("<Logging>", documentation);
-        Assert.Contains("--timeout: Timeout.", documentation);
+        Assert.Contains("--timeout <arg>" + Environment.NewLine + "        Timeout.", documentation);
     }
 
     [Fact]
