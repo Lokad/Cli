@@ -18,11 +18,15 @@ public static class Program
             !parsed.Tags.SequenceEqual(new[] { "first", "second" }) || tokens.Peek() != null)
             throw new InvalidOperationException("Generated argument binding failed.");
 
+        var help = Parser.Document<CopyArgs>("app");
         if (!Parser.IsHelpRequested<CopyArgs>(new[] { "--help" }) ||
-            !Parser.Document<CopyArgs>("app").Contains("--tag", StringComparison.Ordinal))
+            !help.Contains("--tag", StringComparison.Ordinal) || help != Document<CopyArgs>())
             throw new InvalidOperationException("Generated help failed.");
 
         Console.WriteLine("Package consumer passed on " + System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription);
+
+        // A precompiled caller can invoke this interface member directly.
+        static string Document<T>() where T : ICliParsed<T> => T.Document("app");
     }
 }
 

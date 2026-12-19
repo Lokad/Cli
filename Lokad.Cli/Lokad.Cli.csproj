@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+        <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
         <Nullable>enable</Nullable>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <LangVersion>11.0</LangVersion>
@@ -10,12 +10,12 @@
         <BuildProjectReferences Condition="'$(NoBuild)' == 'true'">false</BuildProjectReferences>
         <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);IncludeCliGeneratorInPackage</TargetsForTfmSpecificContentInPackage>
         <_CliGeneratorPackageFramework>$(TargetFrameworks.Split(';').GetValue(0))</_CliGeneratorPackageFramework>
-        <Version>1.1.0</Version>
+        <Version>2.0.1</Version>
         <Authors>Lokad</Authors>
         <Company>Lokad</Company>
         <Description>A source-generated command-line parser for .NET with strongly typed arguments, subcommands, and generated help.</Description>
         <PackageTags>cli;command-line;parser;source-generator</PackageTags>
-        <PackageReleaseNotes>1.1.0: token inspection and rewriting, help detection, argument groups, option aliases, optional values and improved diagnostics. See https://github.com/Lokad/Cli/blob/master/CHANGELOG.md</PackageReleaseNotes>
+        <PackageReleaseNotes>Structured command help, restored compatibility with parsers built against 1.1.0, and support for .NET 10 and .NET 11. See https://github.com/Lokad/Cli/blob/master/CHANGELOG.md</PackageReleaseNotes>
         <PackageProjectUrl>https://github.com/Lokad/Cli</PackageProjectUrl>
         <RepositoryUrl>https://github.com/Lokad/Cli.git</RepositoryUrl>
         <RepositoryType>git</RepositoryType>

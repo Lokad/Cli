@@ -12,6 +12,14 @@ public class RuntimeApiTests
     }
 
     [Fact]
+    public void DocumentUsesTheOriginalFormatterForParsersWithoutHelpMetadata()
+    {
+        Assert.Equal("cmd: legacy help", Parser.Document<CapturedParsed>("cmd"));
+        Assert.Equal("cmd: legacy help", Parser.Document<CapturedParsed>("cmd", System.Array.Empty<string>()));
+        Assert.Throws<System.NotSupportedException>(() => Parser.Document<CapturedParsed>("cmd", new[] { "copy" }));
+    }
+
+    [Fact]
     public void ParserAcceptsEnumerableArguments()
     {
         System.Collections.Generic.IEnumerable<string> arguments = Enumerate("one", "two");
@@ -123,10 +131,7 @@ public class RuntimeApiTests
             throw new System.NotImplementedException();
         }
 
-        public static CliHelp Help()
-        {
-            throw new System.NotImplementedException();
-        }
+        public static string Document(string commandName) => commandName + ": legacy help";
     }
 
     private static System.Collections.Generic.IEnumerable<string> Enumerate(params string[] arguments)

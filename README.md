@@ -1,6 +1,6 @@
 # Lokad.Cli
 
-A command-line argument parsing library based on source code generation.
+A source-generated command-line argument parser for .NET 10 and .NET 11.
 
 Library `Lokad.Cli` contains the annotations and helper functions used at runtime.
 Library `Lokad.Cli.Generator` contains the source generator.
@@ -13,7 +13,7 @@ In case of parsing error, a `Lokad.Cli.ParseException` is thrown, and should be 
 
 Use top-level, non-generic partial types. Unsupported declarations produce `LKC0027`.
 Share CLI members through groups; inherited CLI annotations are diagnosed.
-The `Parser` facade supports argument members named `Parse`, `Tokenize`, `ParseTokenized`, or `Document`.
+The `Parser` facade supports argument members named `Parse`, `Tokenize`, `ParseTokenized`, `Help`, or `Document`.
 Constructor-bound `required` members need `[SetsRequiredMembers]` on their constructor.
 
 The `[Arguments]` annotation is added to a record to indicate that it should be automatically parsed from the command-line arguments.
@@ -82,8 +82,11 @@ Options:
         Verbose output.
 ```
 
-Text is wrapped at 72 columns. To show the single-mode help of one choice without parsing (e.g. for `appname sub B --help`),
-pass the discriminators leading to it: `Parser.Document<IMyArgs>("appname", new[] { "sub", "B" })`.
+Descriptions wrap at 72 columns. To show help for `appname sub B --help` without
+parsing arguments, call `Parser.Document<IMyArgs>("appname", new[] { "sub", "B" })`.
+
+Parsers compiled with 1.1.0 retain their original help text. Rebuild them
+with 2.0.1 to get the new layout and select nested commands by path.
 
 The parsing is performed based on a list of string arguments: 
 
@@ -311,7 +314,7 @@ conflicting option names produce `LKC0005` with member paths.
 
 ## Development
 
-Use the SDK selected by `global.json` and install the .NET 8 runtime for tests.
+Use the .NET 11 SDK selected by `global.json` and install the .NET 10 runtime for tests.
 
 ```powershell
 dotnet restore Lokad.Cli.slnx --locked-mode

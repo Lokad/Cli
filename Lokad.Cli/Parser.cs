@@ -118,7 +118,7 @@ namespace Lokad.Cli
         public static string Document<T>(string commandName)
             where T : ICliParsed<T>
         {
-            return HelpFormatter.Format(T.Help(), commandName, null);
+            return T.Document(commandName);
         }
 
         /// <summary>
@@ -130,12 +130,13 @@ namespace Lokad.Cli
         /// <typeparam name="T"> Generated argument type. </typeparam>
         /// <returns> Generated help. </returns>
         /// <exception cref="ArgumentException"> No choice matches <paramref name="path"/>. </exception>
+        /// <exception cref="NotSupportedException"> A nonempty path requires a parser with structured help. </exception>
         public static string Document<T>(string commandName, IReadOnlyList<string> path)
             where T : ICliParsed<T>
         {
             if (path == null) throw new ArgumentNullException(nameof(path));
 
-            return HelpFormatter.Format(T.Help(), commandName, path);
+            return path.Count == 0 ? T.Document(commandName) : HelpFormatter.Format(T.Help(), commandName, path);
         }
     }
 }

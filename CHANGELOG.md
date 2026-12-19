@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.0.1
+
+- Restore `ICliParsed<T>.Document(string)` so existing parsers compiled
+  with 1.1.0 can run alongside 2.0 parsers. The package test now runs a
+  1.1.0 consumer against the new runtime without recompiling it.
+- Include runtime assemblies and symbols for .NET 10 and .NET 11.
+- Handwritten implementations should implement either `Document` for
+  formatted text or `Help` for structured help. The type parameter now
+  requires `T : ICliParsed<T>`.
+
+## 2.0.0 — 2026-12-18
+
+- Generate structured help for commands and nested choices. Descriptions
+  wrap at 72 columns. Use `Parser.Document<T>(commandName, path)` to
+  display a specific command without parsing its arguments.
+- This .NET 11 release replaced `ICliParsed<T>.Document` with `Help`.
+  Applications using parsers built with 1.1.0 should upgrade to 2.0.1.
+
 ## 1.1.0 — 2026-10-27
 
 Published on [NuGet](https://www.nuget.org/packages/Lokad.Cli/1.1.0).

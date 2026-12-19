@@ -6,7 +6,7 @@ namespace Lokad.Cli
     ///     Implemented by generated argument types that can parse themselves from command-line arguments.
     /// </summary>
     /// <typeparam name="T"> Concrete parsed argument type. </typeparam>
-    public interface ICliParsed<T>
+    public interface ICliParsed<T> where T : ICliParsed<T>
     {
         /// <summary>
         ///     Parses command-line arguments into an instance of <typeparamref name="T"/>.
@@ -38,6 +38,15 @@ namespace Lokad.Cli
         ///     Describes <typeparamref name="T"/> for help generation.
         /// </summary>
         /// <returns> Help metadata of the type and, for a choice, of its nested choices. </returns>
-        static abstract CliHelp Help();
+        /// <exception cref="System.NotSupportedException"> The parser only provides formatted help. </exception>
+        static virtual CliHelp Help() =>
+            throw new System.NotSupportedException("Rebuild this parser with Lokad.Cli 2.0 or later to use structured help.");
+
+        /// <summary>
+        ///     Returns command help. Parsers built with 1.1 implement this member directly.
+        ///     Newer parsers supply the metadata through <see cref="Help"/> instead.
+        /// </summary>
+        /// <param name="commandName"> Root command name shown in the generated documentation. </param>
+        static virtual string Document(string commandName) => HelpFormatter.Format(T.Help(), commandName, null);
     }
 }
