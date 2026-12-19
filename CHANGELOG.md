@@ -1,6 +1,9 @@
 # Changelog
 
-## 2.0.1
+## 2.0.1 — 2026-12-19
+
+Published on [NuGet](https://www.nuget.org/packages/Lokad.Cli/2.0.1)
+from [`2cb169a`](https://github.com/Lokad/Cli/commit/2cb169a4bfd7165b86250b7cc791262f49360e7b).
 
 - Restore `ICliParsed<T>.Document(string)` so existing parsers compiled
   with 1.1.0 can run alongside 2.0 parsers. The package test now runs a
